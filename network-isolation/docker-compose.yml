@@ -1,6 +1,6 @@
 services:
   proxy:
-    image: ubuntu/squid
+    image: ubuntu/squid@sha256:6a097f68bae708cedbabd6188d68c7e2e7a38cedd05a176e1cc0ba29e3bbe029
     volumes:
       - ./squid.conf:/etc/squid/squid.conf:ro
     networks:
@@ -20,6 +20,8 @@ services:
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
     volumes:
       - ${WORKSPACE:-./workspace}:/workspace
+      # Deliberate trust boundary: host Claude credentials are mounted read-only
+      # and copied into the container at startup by entrypoint.sh (see README.md).
       - ${HOME}/.claude:/host-claude:ro
       - ${HOME}/.claude.json:/host-claude.json:ro
     networks:

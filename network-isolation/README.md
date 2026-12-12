@@ -127,6 +127,8 @@ The `entrypoint.sh` copies OAuth credentials from the read-only host mounts into
 
 Host credentials are never modified.
 
+> **Trust boundary:** Mounting `~/.claude` and `~/.claude.json` (even read-only) is a deliberate trust boundary — `entrypoint.sh` copies those OAuth tokens into the container so Claude Code can authenticate. Anything running inside the `agent` container can read those copied credentials (though outbound traffic is still restricted by the Squid allowlist). For stricter credential isolation, omit the host credential mounts and pass a dedicated, scoped `ANTHROPIC_API_KEY` instead.
+
 ## Rebuilding the Image
 
 After changing the `Dockerfile` or `entrypoint.sh`:
